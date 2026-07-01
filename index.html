@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Wal Rahul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1B120B;
+    --bg-soft:#241A10;
+    --cream:#FBF3E7;
+    --cream-dim:#D8C9B3;
+    --copper:#C26B36;
+    --gold:#E3A857;
+    --brown:#6F4423;
+    --line: rgba(251,243,231,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Outfit',sans-serif;
+    font-weight:300;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{font-family:'Fraunces',serif;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+
+  ::selection{background:var(--copper);color:var(--cream);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:linear-gradient(180deg, rgba(27,18,11,0.92), rgba(27,18,11,0));
+    padding:22px 0;
+    transition:background .3s ease;
+  }
+  header.scrolled{background:rgba(27,18,11,0.96);border-bottom:1px solid var(--line);}
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:'Fraunces',serif;font-size:22px;letter-spacing:0.5px;font-weight:600;}
+  .brand span{color:var(--gold);font-style:italic;font-weight:500;}
+  .nav-links{display:flex;gap:36px;font-size:14px;letter-spacing:0.5px;}
+  .nav-links a{position:relative;padding-bottom:4px;color:var(--cream-dim);transition:color .2s;}
+  .nav-links a:hover{color:var(--cream);}
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);
+    transition:width .3s ease;
+  }
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--copper);color:var(--gold);padding:9px 20px;font-size:13px;
+    border-radius:2px;letter-spacing:0.5px;transition:all .25s ease;
+  }
+  .nav-cta:hover{background:var(--copper);color:var(--cream);}
+  .menu-btn{display:none;background:none;border:none;color:var(--cream);font-size:24px;cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;align-items:center;
+    position:relative;
+    padding-top:80px;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 20%, rgba(194,107,54,0.18), transparent 60%),
+      var(--bg);
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;width:100%;
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+    margin-bottom:22px;display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:'';width:30px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(44px,6vw,76px);
+    line-height:1.05;
+    font-weight:600;
+    color:var(--cream);
+    margin-bottom:26px;
+  }
+  .hero h1 em{
+    font-style:italic;font-weight:500;color:var(--gold);
+  }
+  .hero p{
+    font-size:17px;line-height:1.7;color:var(--cream-dim);max-width:440px;margin-bottom:36px;
+    font-weight:300;
+  }
+  .hero-ctas{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--copper);color:var(--cream);padding:15px 30px;font-size:14px;
+    letter-spacing:0.5px;border-radius:2px;display:inline-block;
+    transition:transform .25s ease, background .25s ease;
+  }
+  .btn-primary:hover{background:var(--gold);color:var(--bg);transform:translateY(-2px);}
+  .btn-ghost{
+    color:var(--cream);font-size:14px;display:inline-flex;align-items:center;gap:8px;
+    border-bottom:1px solid var(--line);padding-bottom:4px;
+  }
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold);}
+
+  /* signature cup with steam */
+  .cup-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;height:480px;}
+  .cup-stage svg{width:280px;height:auto;}
+  .steam-line{
+    stroke:var(--cream-dim);stroke-width:2;fill:none;stroke-linecap:round;
+    opacity:0.55;
+    stroke-dasharray:40;
+    animation:rise 4s ease-in-out infinite;
+  }
+  .steam-line.s2{animation-delay:1.1s;opacity:0.35;}
+  .steam-line.s3{animation-delay:2.2s;opacity:0.45;}
+  @keyframes rise{
+    0%{stroke-dashoffset:40;opacity:0;transform:translateY(0);}
+    20%{opacity:0.55;}
+    80%{opacity:0;}
+    100%{stroke-dashoffset:0;opacity:0;transform:translateY(-22px);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .steam-line{animation:none;opacity:0.4;}
+  }
+  .ring-label{
+    position:absolute;bottom:6px;left:50%;transform:translateX(-50%);
+    font-size:12px;letter-spacing:2px;color:var(--cream-dim);text-transform:uppercase;
+  }
+
+  /* ---------- MARQUEE STRIP ---------- */
+  .strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    padding:18px 0;overflow:hidden;white-space:nowrap;background:var(--bg-soft);
+  }
+  .strip-track{display:inline-flex;gap:50px;animation:scroll 28s linear infinite;}
+  .strip span{font-family:'Fraunces',serif;font-style:italic;font-size:16px;color:var(--cream-dim);letter-spacing:0.5px;}
+  .strip span::after{content:'—';margin-left:50px;color:var(--copper);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- SECTION GENERAL ---------- */
+  section{padding:120px 0;}
+  .section-head{max-width:560px;margin-bottom:64px;}
+  .section-eyebrow{
+    font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;
+  }
+  .section-head h2{font-size:clamp(32px,4vw,48px);font-weight:600;line-height:1.15;color:var(--cream);}
+  .section-head h2 em{font-style:italic;color:var(--copper);font-weight:500;}
+  .section-head p{color:var(--cream-dim);margin-top:18px;line-height:1.7;font-size:16px;}
+
+  /* ---------- ORIGINS (process) ---------- */
+  .origins{background:var(--bg-soft);}
+  .origin-list{display:flex;flex-direction:column;}
+  .origin-row{
+    display:grid;grid-template-columns:90px 1fr 1fr;gap:30px;align-items:center;
+    padding:34px 0;border-top:1px solid var(--line);
+  }
+  .origin-row:last-child{border-bottom:1px solid var(--line);}
+  .origin-temp{font-family:'Fraunces',serif;font-style:italic;font-size:22px;color:var(--gold);}
+  .origin-name{font-family:'Fraunces',serif;font-size:24px;color:var(--cream);font-weight:500;}
+  .origin-desc{color:var(--cream-dim);font-size:15px;line-height:1.6;}
+
+  /* ---------- MENU ---------- */
+  .menu-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .menu-card{
+    background:var(--bg);padding:38px 30px;transition:background .3s ease;
+  }
+  .menu-card:hover{background:var(--bg-soft);}
+  .menu-card .cat{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--copper);margin-bottom:18px;}
+  .menu-item{
+    display:flex;justify-content:space-between;align-items:baseline;
+    padding:13px 0;border-bottom:1px dashed var(--line);gap:12px;
+  }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item-name{font-size:15.5px;color:var(--cream);}
+  .menu-item-note{font-size:12.5px;color:var(--cream-dim);display:block;margin-top:2px;}
+  .menu-item-price{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:15px;white-space:nowrap;}
+
+  /* ---------- ABOUT / SPLIT ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .about-visual{
+    aspect-ratio:4/5;border:1px solid var(--line);position:relative;
+    background:linear-gradient(160deg, var(--bg-soft), var(--bg));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .about-visual .bean-pattern{width:70%;}
+  .about-num{
+    position:absolute;top:24px;left:24px;font-family:'Fraunces',serif;font-style:italic;
+    font-size:14px;color:var(--cream-dim);letter-spacing:1px;
+  }
+  .about-text p{color:var(--cream-dim);line-height:1.8;font-size:16px;margin-bottom:20px;}
+  .stat-row{display:flex;gap:50px;margin-top:36px;}
+  .stat-num{font-family:'Fraunces',serif;font-size:38px;color:var(--gold);font-weight:600;}
+  .stat-label{font-size:13px;color:var(--cream-dim);letter-spacing:0.5px;margin-top:4px;}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{background:var(--bg-soft);text-align:center;}
+  .testimonial blockquote{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:500;
+    font-size:clamp(24px,3.4vw,38px);line-height:1.4;max-width:780px;margin:0 auto 26px;color:var(--cream);
+  }
+  .testimonial cite{font-style:normal;font-size:14px;color:var(--gold);letter-spacing:0.5px;}
+
+  /* ---------- LOCATION / CTA ---------- */
+  .cta-section{
+    background:linear-gradient(160deg, var(--copper), var(--brown));
+    padding:90px 0;color:var(--cream);
+  }
+  .cta-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;}
+  .cta-grid h2{font-size:clamp(30px,4vw,44px);font-weight:600;line-height:1.15;margin-bottom:18px;}
+  .cta-grid p{opacity:0.92;line-height:1.7;max-width:440px;}
+  .cta-card{
+    background:rgba(0,0,0,0.18);border:1px solid rgba(251,243,231,0.25);padding:34px;border-radius:2px;
+  }
+  .cta-card h3{font-family:'Fraunces',serif;font-size:20px;margin-bottom:16px;}
+  .cta-card p{font-size:14px;line-height:1.8;margin-bottom:8px;opacity:0.95;}
+  .cta-card .btn-primary{background:var(--cream);color:var(--brown);margin-top:18px;}
+  .cta-card .btn-primary:hover{background:var(--bg);color:var(--gold);}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 40px;border-top:1px solid var(--line);}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:40px;}
+  .footer-brand{font-family:'Fraunces',serif;font-size:22px;font-style:italic;color:var(--gold);}
+  .footer-links{display:flex;gap:34px;font-size:14px;color:var(--cream-dim);}
+  .footer-links a:hover{color:var(--gold);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;font-size:12.5px;color:var(--cream-dim);
+    padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap;gap:10px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .menu-btn{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    .cup-stage{height:300px;order:-1;}
+    .about{grid-template-columns:1fr;}
+    .menu-grid{grid-template-columns:1fr;}
+    .origin-row{grid-template-columns:60px 1fr;}
+    .origin-row .origin-desc{grid-column:1 / -1;}
+    .cta-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+    .wrap{padding:0 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <div class="brand">B.Tech <span>Coffee Wal</span></div>
+      <div class="nav-links">
+        <a href="#origins">Origins</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">Hamari Kahani</a>
+        <a href="#visit">Visit Us</a>
+      </div>
+      <a href="#visit" class="nav-cta">Order Karein</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Single-origin · Slow roasted · Since 2018</div>
+      <h1>Har cup mein,<br><em>ek kahani bhuni</em> hui.</h1>
+      <p>Chikmagalur ki pahadiyon se seedha aapke cup tak — hum apni coffee khud roast karte hain, thodi der mein, thodi mehnat se. Koi shortcut nahi, sirf asli swaad.</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn-primary">Menu Dekhein</a>
+        <a href="#visit" class="btn-ghost">Nearest store dhoondein →</a>
+      </div>
+    </div>
+    <div class="cup-stage">
+      <svg viewBox="0 0 200 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Steam rising from a coffee cup illustration">
+        <path class="steam-line s1" d="M85 90 C75 70, 95 55, 85 35"/>
+        <path class="steam-line s2" d="M100 90 C90 70, 110 55, 100 30"/>
+        <path class="steam-line s3" d="M115 90 C105 70, 125 55, 115 35"/>
+        <ellipse cx="100" cy="100" rx="55" ry="10" fill="none" stroke="#D8C9B3" stroke-width="1.5" opacity="0.5"/>
+        <path d="M55 100 L65 200 Q100 218 135 200 L145 100 Z" fill="none" stroke="#FBF3E7" stroke-width="1.8"/>
+        <ellipse cx="100" cy="100" rx="45" ry="9" fill="#241A10" stroke="#C26B36" stroke-width="1.8"/>
+        <path d="M145 115 Q175 115 172 140 Q170 160 145 155" fill="none" stroke="#FBF3E7" stroke-width="1.8"/>
+      </svg>
+      <div class="ring-label">Slow brewed, daily</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>Single Origin Arabica</span>
+    <span>Roasted In-House</span>
+    <span>Chikmagalur Estates</span>
+    <span>No Sugar Added Blends</span>
+    <span>Single Origin Arabica</span>
+    <span>Roasted In-House</span>
+    <span>Chikmagalur Estates</span>
+    <span>No Sugar Added Blends</span>
+  </div>
+</div>
+
+<section id="origins" class="origins">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Roast Journal</div>
+      <h2>Bean se cup tak, <em>har step matter karta hai</em></h2>
+      <p>Roasting ek science bhi hai aur ek craft bhi. Yeh raha hamara process, jo har batch mein follow hota hai.</p>
+    </div>
+    <div class="origin-list">
+      <div class="origin-row">
+        <div class="origin-temp">180°C</div>
+        <div class="origin-name">Selection</div>
+        <div class="origin-desc">Sirf top-grade green beans chuney jaate hain, seedha Karnataka aur Kerala ke estates se, peak harvest season mein.</div>
+      </div>
+      <div class="origin-row">
+        <div class="origin-temp">205°C</div>
+        <div class="origin-name">Slow Roast</div>
+        <div class="origin-desc">Har batch 16-18 minute tak dheere-dheere roast hoti hai taaki natural sweetness aur aroma bana rahe, bitterness nahi.</div>
+      </div>
+      <div class="origin-row">
+        <div class="origin-temp">22°C</div>
+        <div class="origin-name">Rest & Cool</div>
+        <div class="origin-desc">Roast hone ke baad beans ko 24 ghante rest diya jaata hai — flavour settle hone ke liye, packaging se pehle.</div>
+      </div>
+      <div class="origin-row">
+        <div class="origin-temp">93°C</div>
+        <div class="origin-name">Brew</div>
+        <div class="origin-desc">Hamare baristas ideal water temperature par brew karte hain, taaki har cup consistent aur balanced ho.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-eyebrow">Menu</div>
+      <h2>Aapki <em>pasand</em> ke liye</h2>
+      <p>Classic se lekar signature drinks tak — sab kuch fresh roast hui beans se banta hai.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="cat">Black Coffee</div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Filter Kaapi</div><span class="menu-item-note">South Indian style, dabara mein</span></div>
+          <div class="menu-item-price">₹90</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Espresso</div><span class="menu-item-note">Single shot, bold</span></div>
+          <div class="menu-item-price">₹110</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Americano</div><span class="menu-item-note">Smooth aur light</span></div>
+          <div class="menu-item-price">₹130</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Cold Brew</div><span class="menu-item-note">18 ghante steeped</span></div>
+          <div class="menu-item-price">₹150</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="cat">Milk Based</div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Cappuccino</div><span class="menu-item-note">Creamy foam ke saath</span></div>
+          <div class="menu-item-price">₹150</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Cafe Latte</div><span class="menu-item-note">Silky aur smooth</span></div>
+          <div class="menu-item-price">₹160</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Flat White</div><span class="menu-item-note">Strong, kam foam</span></div>
+          <div class="menu-item-price">₹160</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Mocha</div><span class="menu-item-note">Dark chocolate ke saath</span></div>
+          <div class="menu-item-price">₹180</div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="cat">Signature</div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Wal Special</div><span class="menu-item-note">Jaggery aur cardamom</span></div>
+          <div class="menu-item-price">₹190</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Iced Caramel</div><span class="menu-item-note">Cold, sweet aur creamy</span></div>
+          <div class="menu-item-price">₹200</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Affogato</div><span class="menu-item-note">Vanilla ice-cream + espresso</span></div>
+          <div class="menu-item-price">₹210</div>
+        </div>
+        <div class="menu-item">
+          <div><div class="menu-item-name">Coconut Cold Brew</div><span class="menu-item-note">Naariyal milk ke saath</span></div>
+          <div class="menu-item-price">₹190</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about wrap">
+  <div class="about-visual">
+    <span class="about-num">02 / Hamari Kahani</span>
+    <svg class="bean-pattern" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <ellipse cx="70" cy="70" rx="34" ry="22" fill="none" stroke="#C26B36" stroke-width="1.5" transform="rotate(-30 70 70)"/>
+      <path d="M48 70 Q70 60 92 70" fill="none" stroke="#C26B36" stroke-width="1.5" transform="rotate(-30 70 70)"/>
+      <ellipse cx="130" cy="120" rx="34" ry="22" fill="none" stroke="#E3A857" stroke-width="1.5" transform="rotate(20 130 120)"/>
+      <path d="M108 120 Q130 110 152 120" fill="none" stroke="#E3A857" stroke-width="1.5" transform="rotate(20 130 120)"/>
+      <ellipse cx="120" cy="55" rx="24" ry="15" fill="none" stroke="#6F4423" stroke-width="1.5" transform="rotate(10 120 55)"/>
+      <path d="M103 55 Q120 48 137 55" fill="none" stroke="#6F4423" stroke-width="1.5" transform="rotate(10 120 55)"/>
+    </svg>
+  </div>
+  <div class="about-text">
+    <div class="section-eyebrow">Hamari Kahani</div>
+    <h2 style="font-size:clamp(28px,3.4vw,40px);font-weight:600;color:var(--cream);margin-bottom:20px;">Ek chhoti si bhatti se shuru hua safar</h2>
+    <p>2026 mein, do dost ek chhoti si roastery mein 5 kilo beans roast karte the. Aaj, hum Karnataka ke 40+ farmers ke saath kaam karte hain aur har shahar mein coffee lovers tak fresh roast pahunchate hain.</p>
+    <p>Hamara maanna hai ki achi coffee complicated nahi honi chahiye — bas honest, fresh aur thodi mehnat se bani honi chahiye.</p>
+    <div class="stat-row">
+      <div><div class="stat-num">40+</div><div class="stat-label">Partner Farms</div></div>
+      <div><div class="stat-num">6</div><div class="stat-label">Cities Mein Stores</div></div>
+      <div><div class="stat-num">2018</div><div class="stat-label">Se Roasting</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="wrap">
+    <blockquote>"Yahaan ki filter kaapi ne mujhe wapas Bangalore ki yaad dila di. Roast itna fresh lagta hai jaise abhi bana ho."</blockquote>
+    <cite>— Ananya Rao, Regular Customer</cite>
+  </div>
+</section>
+
+<section id="visit" class="cta-section">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Aaiye, ek cup<br>saath piyein.</h2>
+      <p>Hamare stores mein visit karein ya online order karein — fresh roast hamesha do din ke andar aapke darwaze tak.</p>
+      <div class="hero-ctas" style="margin-top:30px;">
+        <a href="#" class="btn-primary" style="background:var(--cream);color:var(--brown);">Online Order Karein</a>
+        <a href="#" class="btn-ghost" style="border-color:rgba(251,243,231,0.4);">Store locator dekhein →</a>
+      </div>
+    </div>
+    <div class="cta-card">
+      <h3>Shop No 21</h3>
+      <p>Jagdish Lok Apartment, West Boring Canal Rd</p>
+      <p>Anandpuri, Patna, Bihar 800001</p>
+      <p>+91 98765 43210</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">B.Tech Coffee Wal</div>
+      <div class="footer-links">
+        <a href="#origins">Origins</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">Hamari Kahani</a>
+        <a href="#visit">Visit Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 B.Tech Wal Coffee. Saare rights reserved.</span>
+      <span>Designed by Rahul B.Tech ,Wal · Bihar, Patna</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  });
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
